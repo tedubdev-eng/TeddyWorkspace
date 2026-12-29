@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+.npm/
+
+# Compilados
+dist/
+build/
+*.tsbuildinfo
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Almacenamiento privado local
+storage/
+!storage/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Sistema / IDE / Netlify
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.netlify/
