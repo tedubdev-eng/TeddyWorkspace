@@ -17,7 +17,15 @@ import documentsRoutes from './modules/documents/documents.routes.js';
 import filesRoutes from './modules/files/files.routes.js';
 import trashRoutes from './modules/trash/trash.routes.js';
 import settingsRoutes from './modules/settings/settings.routes.js';
+import { Errors } from './utils/errors.js';
 import exportsRoutes from './modules/exports/exports.routes.js';
+
+function isAllowedOrigin(origin: string): boolean {
+  if (env.corsOrigins.includes(origin)) return true;
+  // Permite Deploy Previews y permalinks propios de teddy-workspace en Netlify
+  if (/^https:\/\/[a-z0-9-]+--teddy-workspace\.netlify\.app$/i.test(origin)) return true;
+  return false;
+}
 
 export function createApp(): express.Express {
   const app = express();
@@ -28,11 +36,11 @@ export function createApp(): express.Express {
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || env.corsOrigins.includes(origin)) {
+        if (!origin || isAllowedOrigin(origin)) {
           callback(null, true);
           return;
         }
-        callback(new Error('Origen no permitido por CORS'));
+        callback(Errors.forbidden('Origen no permitido por CORS'));
       },
       credentials: true,
     })
