@@ -1,7 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "rm -f package-lock.json && npm install --include=dev --legacy-peer-deps --no-audit --no-fund && npm run build"
+  command = "if [ ! -d node_modules/@rolldown/binding-linux-x64-gnu ]; then rm -rf node_modules apps/*/node_modules packages/*/node_modules package-lock.json && npm install --include=dev --legacy-peer-deps --no-audit --no-fund; fi && npm run build"
   publish = "apps/web/dist"
 
 [build.environment]
