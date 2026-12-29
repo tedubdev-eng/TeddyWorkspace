@@ -12,9 +12,9 @@ build/
 .env.*
 !.env.example
 
-# Almacenamiento privado local
-storage/
-!storage/.gitkeep
+# Almacenamiento privado local (solo directorio raíz)
+/storage/
+!/storage/.gitkeep
 
 # Logs
 logs/
